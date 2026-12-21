@@ -16,3 +16,4 @@ Kiểm tra các lớp, phương thức và quan hệ kế thừa.
 Kiểm tra cách sử dụng unique_ptr và quản lý bộ nhớ.
 Kiểm tra công thức tính giá và giảm giá nhóm.
 Điều chỉnh nội dung báo cáo để phù hợp với chức năng chương trình đã thực hiện.
+Bố cục 
