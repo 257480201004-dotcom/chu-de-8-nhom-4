@@ -1,0 +1,113 @@
+// ---- Lop co so truu tuong ----
+class ThanhPhanTour {
+protected:
+    string ten;
+public:
+    ThanhPhanTour(const string& t) : ten(t) {}
+    virtual ~ThanhPhanTour() {}
+
+    const string& getTen() const { return ten; }
+
+    virtual double tinhGia() const = 0;            // gia cho 1 khach
+    virtual int    thoiLuong() const = 0;          // so dem
+    virtual void   moTa(int capDo = 0) const = 0;  // in mo ta (thut theo cap)
+
+    virtual bool laGoi() const { return false; }
+    // Co chua (hoac chinh la) thanh phan x khong? -> dung de chan vong lap
+    virtual bool chua(const ThanhPhanTour* x) const { return this == x; }
+};
+
+// ---- DichVu ----
+class DichVu : public ThanhPhanTour {
+protected:
+    double gia;
+public:
+    DichVu(const string& t, double g) : ThanhPhanTour(t), gia(g) {}
+    double tinhGia() const override { return gia; }
+    int thoiLuong() const override { return 0; }   // ve: dien ra trong ngay
+};
+
+// ---- DichVuVanChuyen ----
+class DichVuVanChuyen : public DichVu {
+protected:
+    string diemDi, diemDen;
+public:
+    DichVuVanChuyen(const string& t, double g, const string& di, const string& den)
+        : DichVu(t, g), diemDi(di), diemDen(den) {}
+};
+// ---- Lop co so truu tuong ----
+class ThanhPhanTour {
+protected:
+    string ten;
+public:
+    ThanhPhanTour(const string& t) : ten(t) {}
+    virtual ~ThanhPhanTour() {}
+
+    const string& getTen() const { return ten; }
+
+    virtual double tinhGia() const = 0;            // gia cho 1 khach
+    virtual int    thoiLuong() const = 0;          // so dem
+    virtual void   moTa(int capDo = 0) const = 0;  // in mo ta (thut theo cap)
+
+    virtual bool laGoi() const { return false; }
+    // Co chua (hoac chinh la) thanh phan x khong? -> dung de chan vong lap
+    virtual bool chua(const ThanhPhanTour* x) const { return this == x; }
+};
+
+// ---- DichVu ----
+class DichVu : public ThanhPhanTour {
+protected:
+    double gia;
+public:
+    DichVu(const string& t, double g) : ThanhPhanTour(t), gia(g) {}
+    double tinhGia() const override { return gia; }
+    int thoiLuong() const override { return 0; }   // ve: dien ra trong ngay
+};
+
+// ---- DichVuVanChuyen ----
+class DichVuVanChuyen : public DichVu {
+protected:
+    string diemDi, diemDen;
+public:
+    DichVuVanChuyen(const string& t, double g, const string& di, const string& den)
+        : DichVu(t, g), diemDi(di), diemDen(den) {}
+};
+
+// ---- VeMayBay ----
+class VeMayBay : public DichVuVanChuyen {
+    string hangBay;
+public:
+    VeMayBay(const string& t, double g, const string& di, const string& den, const string& hang)
+        : DichVuVanChuyen(t, g, di, den), hangBay(hang) {}
+    void moTa(int capDo = 0) const override {
+        cout << thut(capDo) << "- [Ve may bay] " << ten << ": " << diemDi << " -> " << diemDen
+             << ", hang " << hangBay << ", " << tien(gia) << "\n";
+    }
+};
+
+// ---- KhachSan: gia = gia/dem * so dem ----
+class KhachSan : public DichVu {
+    string thanhPho;
+    int soDem;
+public:
+    KhachSan(const string& t, double giaDem, int dem, const string& tp)
+        : DichVu(t, giaDem), thanhPho(tp), soDem(dem) {}
+    double tinhGia() const override { return gia * soDem; }
+    int thoiLuong() const override { return soDem; }
+    void moTa(int capDo = 0) const override {
+        cout << thut(capDo) << "- [Khach san] " << ten << " (" << thanhPho << "): "
+             << soDem << " dem x " << tien(gia) << " = " << tien(tinhGia()) << "\n";
+    }
+};
+
+// ---- VeThamQuan ----
+class VeThamQuan : public DichVu {
+    string diaDiem;
+public:
+    VeThamQuan(const string& t, double g, const string& dd)
+        : DichVu(t, g), diaDiem(dd) {}
+    void moTa(int capDo = 0) const override {
+        cout << thut(capDo) << "- [Ve tham quan] " << ten << ": tai " << diaDiem
+             << ", " << tien(gia) << "\n";
+    }
+};
