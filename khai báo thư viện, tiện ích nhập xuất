@@ -1,0 +1,105 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/* ====================== TIỆN ÍCH NHẬP XUẤT ====================== */
+const int SO_KHACH_GIAM_GIA = 10;
+const double TI_LE_GIAM = 0.05;
+
+string thut(int cap) {
+    return string(cap * 2, ' ');
+}
+
+string tien(double x) {
+    // Định dạng số kiểu 1.500.000
+    long long v = (long long)(x + 0.5);
+    string s = to_string(v);
+    string res;
+    int cnt = 0;
+    for (int i = (int)s.size() - 1; i >= 0; --i) {
+        res.push_back(s[i]);
+        if (++cnt == 3 && i > 0) {
+            res.push_back('.');
+            cnt = 0;
+        }
+    }
+    reverse(res.begin(), res.end());
+    return res + " VND";
+}
+
+void xoaBuffer() {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
+int docSoNguyen(const string& prompt, int minV, int maxV) {
+    while (true) {
+        cout << prompt << " [" << minV << "-" << maxV << "]: ";
+        string line;
+        getline(cin, line);
+        if (line.empty()) {
+            cout << "Loi: vui long nhap mot so nguyen.\n";
+            continue;
+        }
+        try {
+            size_t pos;
+            int v = stoi(line, &pos);
+            if (pos != line.size()) throw invalid_argument("");
+            if (v < minV || v > maxV) {
+                cout << "Loi: vui long nhap mot so nguyen.\n";
+                continue;
+            }
+            return v;
+        } catch (...) {
+            cout << "Loi: vui long nhap mot so nguyen.\n";
+        }
+    }
+}
+
+double docSoThuc(const string& prompt, double minV, double maxV) {
+    while (true) {
+        cout << prompt << ": ";
+        string line;
+        getline(cin, line);
+        if (line.empty()) {
+            cout << "Loi: vui long nhap so hop le.\n";
+            continue;
+        }
+        try {
+            size_t pos;
+            double v = stod(line, &pos);
+            if (pos != line.size()) throw invalid_argument("");
+            if (v < minV || v > maxV) {
+                cout << "Loi: vui long nhap so hop le.\n";
+                continue;
+            }
+            return v;
+        } catch (...) {
+            cout << "Loi: vui long nhap so hop le.\n";
+        }
+    }
+}
+
+string docChuoi(const string& prompt) {
+    while (true) {
+        cout << prompt << ": ";
+        string s;
+        getline(cin, s);
+        // bỏ khoảng trắng đầu/cuối
+        size_t a = s.find_first_not_of(" \t\r\n");
+        size_t b = s.find_last_not_of(" \t\r\n");
+        if (a == string::npos) {
+            cout << "Loi: khong duoc de trong.\n";
+            continue;
+        }
+        return s.substr(a, b - a + 1);
+    }
+}
+
+string docSoDienThoai() {
+    while (true) {
+        string s = docChuoi("So dien thoai (9-11 chu so)");
+        if (s.size() >= 9 && s.size() <= 11 && all_of(s.begin(), s.end(), ::isdigit))
+            return s;
+        cout << "Loi: so dien thoai phai la 9-11 chu so.\n";
+    }
+}
